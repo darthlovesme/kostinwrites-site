@@ -1,0 +1,73 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Сюрприз</title><style>
+:root{color-scheme:dark;--night:#13352d;--mid:#234f40;--light:#fff8e9;--gold:#efd3a2;--red:#b99a65;--font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--night);color:var(--light);font-family:var(--font);overflow-x:hidden}main{width:100%;min-height:100svh;display:grid;align-content:center;justify-items:center;padding:28px 18px 30px;position:relative;isolation:isolate;overflow:hidden}
+.sky{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#13352d}.sky i{position:absolute;width:3px;height:3px;background:#f6ddb8;border-radius:50%;opacity:.85}.sky i:nth-child(4n){width:5px;height:5px;background:#fff8e9;box-shadow:0 0 10px #efd3a270}.sky i:nth-child(5n){width:7px;height:1px;border-radius:0;transform:rotate(45deg);opacity:.65}.snow{position:absolute;width:140%;height:80px;left:-20%;bottom:-54px;z-index:-1;background:#234b3e;border-radius:50% 50% 0 0}.snow.two{background:#305a49;bottom:-72px;left:-50%;height:100px;transform:rotate(-4deg)}
+.intro{text-align:center;margin:0 0 20px;max-width:34rem}.intro h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.1rem,8vw,3.75rem);font-weight:normal;letter-spacing:-.045em;margin:0;line-height:1.02}.intro p{font-size:clamp(.95rem,3.8vw,1.125rem);color:#e8d4b9;margin:.85rem 0 0}
+.stage{position:relative;width:min(90vw,370px);height:clamp(275px,43vh,355px);display:grid;place-items:end center;padding-bottom:16px}
+.box-hit{width:100%;height:100%;border:0;background:none;color:inherit;cursor:pointer;padding:0;display:block;position:relative;perspective:700px;touch-action:manipulation}
+.box-hit:focus-visible{outline:2px solid var(--gold);outline-offset:8px;border-radius:24px}
+.glow{position:absolute;width:74%;height:25%;bottom:4%;left:13%;border-radius:50%;background:#efd3a2;filter:blur(40px);opacity:.1;transition:opacity .65s ease}
+.shadow{position:absolute;inset:auto 13% 2%;height:28px;background:#091c15;border-radius:50%;filter:blur(7px)}
+.box{position:absolute;bottom:7%;left:17%;width:66%;height:53%;transform:rotate(-4deg);transform-origin:bottom center;transition:transform .35s ease}
+.base{position:absolute;inset:15% 0 0;background:#28614f;border:1px solid #4e8a70;border-right:7px solid #174938;border-bottom:9px solid #305a49;box-shadow:8px 18px 25px #091c1544;z-index:3}
+.base:before{content:"";position:absolute;left:44%;top:0;bottom:-9px;width:15%;background:#efd3a2;border-right:3px solid #d2ad78;box-shadow:-3px 0 #cda97528}
+.lid{position:absolute;left:-4%;right:-4%;top:3%;height:25%;background:#37735c;border:1px solid #61917a;border-bottom:7px solid #1c4d3e;box-shadow:0 7px 8px #12352b6e;z-index:4;transform-origin:20% 50%;transition:transform .82s cubic-bezier(.2,.72,.17,1),opacity .6s}
+.lid:before{content:"";position:absolute;left:45%;top:-1px;bottom:-7px;width:14%;background:#efd3a2;border-right:3px solid #d2ad78}
+.bow{position:absolute;left:44%;top:-21%;width:15%;height:26%;z-index:5;transform-origin:bottom center;transition:transform .82s cubic-bezier(.2,.72,.17,1),opacity .6s}
+.bow:before,.bow:after{content:"";background:#efd3a2;position:absolute;bottom:0;width:160%;height:88%;border:4px solid #efd3a2;box-shadow:inset 0 0 0 5px #cda975;border-radius:80% 60% 0 65%;transform:rotate(32deg);left:-130%}.bow:after{left:60%;border-radius:60% 80% 65% 0;transform:rotate(-32deg)}.bow b{position:absolute;left:7%;bottom:0;width:87%;height:46%;background:#e4c08a;border-radius:5px;z-index:2}
+.tag{position:absolute;right:-20%;top:36%;font-size:.75rem;background:var(--light);color:#234f40;padding:.55em .9em;border-radius:2px;transform:rotate(12deg);z-index:5;box-shadow:2px 3px 4px #13352d55}.tag:before{content:"";display:block;position:absolute;left:-13px;top:13px;width:14px;height:1px;background:var(--gold)}
+.light-lines{position:absolute;left:50%;bottom:32%;width:0;height:0;pointer-events:none;z-index:1}.spark{position:absolute;width:5px;height:22px;background:var(--gold);opacity:0;transform:rotate(var(--a)) translateY(0);transform-origin:50% 50%;border-radius:100px;transition:transform .7s,opacity .55s}.opened .spark{transform:rotate(var(--a)) translateY(-145px);opacity:.88;transition-delay:var(--d)}
+.box-hit:not(.opened):hover .box{transform:rotate(-2deg) translateY(-7px)}.box-hit:active .box{transform:scale(.98) rotate(-4deg)}
+.opened{cursor:default}.opened .lid{transform:translate(-36%, -205%) rotate(-24deg);opacity:0}.opened .bow{transform:translate(-270%,-190%) rotate(-25deg);opacity:0}.opened .box{transform:rotate(0deg) scale(.80) translateY(14px)}.opened .glow{opacity:.5}.opened .tag{opacity:0;transition:opacity .35s}
+.open-label{display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:var(--gold);color:#13352d;font-size:1rem;letter-spacing:.01em;font-weight:650;padding:.8rem 1.7rem;border-radius:999px;box-shadow:0 6px 20px #091c1555;transition:opacity .3s,transform .3s}.hint{margin:5px 0 0;color:#b9cbc0;font-size:.85rem}.opened .open-label{opacity:0}.hidden{display:none!important}
+.reveal{position:absolute;z-index:7;left:50%;bottom:20%;width:min(calc(100% - 28px),345px);background:#fff8e9;color:#19382e;text-align:center;border:1px solid #e9d6b5;box-shadow:0 22px 64px #091c157a;padding:24px 17px 21px;transform:translate(-50%,45%) scale(.76) rotate(-4deg);opacity:0;pointer-events:none;transition:opacity .5s .28s,transform .85s .14s cubic-bezier(.2,.8,.2,1);border-radius:3px}
+.reveal.show{transform:translate(-50%,-12%) scale(1) rotate(0);opacity:1;pointer-events:auto}.reveal h2{font:normal clamp(1.65rem,7vw,2.5rem)/1.06 Georgia,serif;letter-spacing:-.035em;margin:0 0 .65rem}.reveal p{font-size:.94rem;line-height:1.5;margin:0 auto .75rem;max-width:25ch}.domain{display:block;font-size:1.05rem;font-weight:750;letter-spacing:.015em;margin:1.05rem 0;color:#234f40}.reveal a{display:flex;justify-content:center;align-items:center;gap:.5rem;min-height:46px;background:#234f40;color:#fff8e9;text-decoration:none;font-size:.95rem;font-weight:650;border-radius:3px}.reveal a:focus-visible{outline:2px solid #234f40;outline-offset:4px}.greeting{font-size:.83rem!important;color:#234f40;margin:0 auto .7rem!important;max-width:none!important;text-align:center;width:100%}.after{min-height:48px;display:grid;place-items:center}
+@media(max-height:650px){main{padding-top:20px;padding-bottom:18px}.intro{margin-bottom:7px}.stage{height:270px}.reveal{bottom:11%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* Native, keyboard-accessible disclosure; requires no JavaScript. */
+main{min-height:100vh;min-height:100svh;grid-template-rows:auto auto;gap:0;align-content:center}
+.intro{position:relative;z-index:2;margin-bottom:clamp(12px,4vh,30px)}
+.gift-stage{position:relative;width:min(90vw,370px);min-height:clamp(360px,57vh,460px)}
+.gift-stage summary{display:block;cursor:pointer;list-style:none;position:relative;min-height:inherit;outline-offset:6px;touch-action:manipulation}
+.gift-stage summary::-webkit-details-marker{display:none}
+.gift-stage summary:focus-visible{outline:2px solid var(--gold);border-radius:8px}
+.gift-stage .box-hit{display:block;position:relative;width:100%;height:clamp(275px,41vh,340px);perspective:700px}
+.gift-stage .after{position:relative;min-height:64px;margin-top:8px;text-align:center}
+.open-label{border:0;box-shadow:none}
+.gift-stage[open] .lid,.gift-stage[open] .bow{animation:lid-off .65s ease both}
+.gift-stage[open] .box{transform:rotate(0) scale(.8) translateY(36px)}
+.gift-stage[open] .tag{opacity:0}
+.gift-stage[open] .glow{opacity:.5}
+.gift-stage[open] .spark{transform:rotate(var(--a)) translateY(-145px);opacity:1;transition-delay:var(--d)}
+.gift-stage[open] .after{visibility:hidden}
+.gift-stage .reveal{position:absolute;top:3%;bottom:auto;left:50%;opacity:1;transform:translateX(-50%);pointer-events:auto;z-index:9;width:min(100%,345px);box-shadow:0 12px 35px #091c1580;padding:24px 17px 21px}
+.gift-stage[open] .reveal{animation:card-rise .7s .15s both}
+.gift-stage .reveal:before{content:"";position:absolute;inset:8px;border:1px solid #e9d6b5;pointer-events:none}
+@keyframes lid-off{to{transform:translate(-40%,-210%) rotate(-24deg);opacity:0}}
+@keyframes card-rise{from{opacity:0;transform:translate(-50%,45%) scale(.78)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+@media (max-height:650px){.gift-stage .reveal{top:0;padding:17px 15px}.gift-stage .reveal p{margin-bottom:.5rem}.gift-stage .domain{margin:.65rem 0}}
+
+/* Opened state: center the entire card and keep the open box visible underneath. */
+.gift-stage[open]{min-height:0;padding-bottom:clamp(94px,13vh,124px)}
+.gift-stage[open] summary{position:absolute;inset:auto 0 0;min-height:0;height:clamp(113px,16vh,146px);z-index:1}
+.gift-stage[open] .box-hit{height:100%;width:100%;}
+.gift-stage[open] .box-hit .box{left:20%;width:60%;height:83%;bottom:0;transform:none}
+.gift-stage[open] .box-hit:not(.opened):hover .box,.gift-stage[open] .box-hit:active .box{transform:none}
+.gift-stage[open] .after{display:none}
+.gift-stage[open] .shadow{left:17%;right:17%;bottom:0}
+.gift-stage[open] .reveal{position:relative;inset:auto;width:min(100%,345px);margin:0 auto;transform:none;z-index:2;animation:card-rise-centered .7s .15s both}
+.gift-stage .reveal{text-align:center}
+.gift-stage .reveal .greeting{margin-inline:auto!important;max-inline-size:none!important;width:100%;text-align:center}
+@keyframes card-rise-centered{from{opacity:0;transform:translateY(38%) scale(.78)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media (prefers-reduced-motion:reduce){.gift-stage[open] .reveal,.gift-stage[open] .lid,.gift-stage[open] .bow{animation:none!important}.gift-stage[open] .lid,.gift-stage[open] .bow{opacity:0}}
+</style></head><body><main>
+<div class="sky" aria-hidden="true"><i style="left:8.33%;top:97.07%"></i><i style="left:27.15%;top:63.66%"></i><i style="left:91.11%;top:3.04%"></i><i style="left:29.22%;top:2.58%"></i><i style="left:49.14%;top:3.44%"></i><i style="left:39.97%;top:6.27%"></i><i style="left:96.27%;top:65.83%"></i><i style="left:75.89%;top:74.90%"></i><i style="left:80.69%;top:9.80%"></i><i style="left:59.37%;top:5.42%"></i><i style="left:60.30%;top:71.95%"></i><i style="left:8.61%;top:47.85%"></i><i style="left:14.11%;top:67.11%"></i><i style="left:30.34%;top:56.44%"></i><i style="left:95.19%;top:4.82%"></i><i style="left:83.17%;top:61.40%"></i><i style="left:25.06%;top:85.70%"></i><i style="left:58.46%;top:76.94%"></i><i style="left:4.63%;top:2.00%"></i><i style="left:46.16%;top:50.08%"></i><i style="left:66.22%;top:6.38%"></i><i style="left:70.44%;top:85.22%"></i><i style="left:6.70%;top:7.90%"></i><i style="left:44.88%;top:61.76%"></i><i style="left:15.69%;top:2.12%"></i><i style="left:94.34%;top:4.59%"></i><i style="left:35.69%;top:10.61%"></i><i style="left:20.55%;top:2.00%"></i><i style="left:48.37%;top:4.64%"></i><i style="left:92.91%;top:61.14%"></i><i style="left:68.05%;top:10.35%"></i><i style="left:39.89%;top:2.78%"></i><i style="left:1.17%;top:66.13%"></i><i style="left:31.70%;top:9.88%"></i><i style="left:78.58%;top:6.01%"></i><i style="left:42.23%;top:53.31%"></i><i style="left:20.75%;top:4.32%"></i><i style="left:81.19%;top:83.68%"></i><i style="left:34.26%;top:2.80%"></i><i style="left:94.87%;top:45.21%"></i><i style="left:17.18%;top:66.37%"></i><i style="left:87.23%;top:45.93%"></i><i style="left:58.13%;top:71.08%"></i><i style="left:70.86%;top:92.61%"></i><i style="left:48.12%;top:1.53%"></i><i style="left:44.42%;top:72.64%"></i><i style="left:29.64%;top:67.34%"></i><i style="left:58.05%;top:80.81%"></i><i style="left:34.72%;top:66.87%"></i><i style="left:41.96%;top:91.72%"></i><i style="left:92.39%;top:67.66%"></i><i style="left:90.43%;top:96.24%"></i></div><div class="snow"></div><div class="snow two"></div>
+<header class="intro"><h1>С Новым годом,<br>Семён!</h1><p>У меня для тебя кое-что есть.</p></header>
+<details class="gift-stage">
+  <summary aria-label="Открыть подарок">
+    <span class="box-hit" aria-hidden="true"><span class="glow"></span><span class="shadow"></span><span class="light-lines"><i class="spark" style="--a:0.00deg;--d:0.00s"></i><i class="spark" style="--a:27.69deg;--d:0.07s"></i><i class="spark" style="--a:55.38deg;--d:0.14s"></i><i class="spark" style="--a:83.07deg;--d:0.21s"></i><i class="spark" style="--a:110.76deg;--d:0.00s"></i><i class="spark" style="--a:138.45deg;--d:0.07s"></i><i class="spark" style="--a:166.14deg;--d:0.14s"></i><i class="spark" style="--a:193.83deg;--d:0.21s"></i><i class="spark" style="--a:221.52deg;--d:0.00s"></i><i class="spark" style="--a:249.21deg;--d:0.07s"></i><i class="spark" style="--a:276.90deg;--d:0.14s"></i><i class="spark" style="--a:304.59deg;--d:0.21s"></i><i class="spark" style="--a:332.28deg;--d:0.00s"></i></span><span class="box"><span class="base"></span><span class="lid"></span><span class="bow"><b></b></span><span class="tag">Семёну</span></span></span>
+    <span class="after"><span class="open-label">Открыть подарок</span><span class="hint">Нажми на коробку</span></span>
+  </summary>
+  <section class="reveal"><p class="greeting">С Новым годом!</p><h2>Тебе подарили<br>сайт!</h2><p>Теперь у твоих текстов, книг и историй есть свой дом.</p><strong class="domain">kostinwrites.ru</strong><a href="https://kostinwrites.ru">Открыть сайт <span aria-hidden="true">→</span></a></section>
+</details></main></body></html>

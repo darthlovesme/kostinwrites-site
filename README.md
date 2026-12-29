@@ -1,2 +1,0 @@
-# kostinwrites-site
-Website deployment
